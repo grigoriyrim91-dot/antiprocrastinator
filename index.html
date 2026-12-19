@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Антипрокрастинатор — интерактивная памятка-помощник: 7 вопросов с personalised-приёмами, методы, таймер и план на 7 дней. Учебный проект по информатике, 10 класс.">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Антипрокрастинатор — как побороть прокрастинацию</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Декоративный фон: мягкие цветовые пятна + лёгкое зерно (всё на CSS, без картинок) -->
+  <div class="bg" aria-hidden="true">
+    <i class="orb orb-1"></i><i class="orb orb-2"></i><i class="orb orb-3"></i>
+  </div>
+
+  <noscript>
+    <div class="noscript">Для вопросов, фильтров и чек-листа нужен включённый JavaScript. Тексты сайта доступны и без него.</div>
+  </noscript>
+
+  <!-- ===================== ШАПКА ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-in">
+      <a class="logo" href="#top" aria-label="Антипрокрастинатор — на главную">
+        <span class="logo-mark" aria-hidden="true">⏳</span>
+        <span class="logo-word"><b>Анти</b>прокрастинатор</span>
+      </a>
+      <nav aria-label="Разделы сайта">
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link" href="#about">Что это</a></li>
+          <li><a class="nav-link" href="#test">Проверь себя</a></li>
+          <li><a class="nav-link" href="#signs">Признаки</a></li>
+          <li><a class="nav-link" href="#methods">Методы</a></li>
+          <li><a class="nav-link" href="#plan">План на 7 дней</a></li>
+          <li><a class="nav-link" href="#sources">Источники</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navList" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Тонкая полоска прогресса чтения страницы -->
+    <div class="read-progress" aria-hidden="true"><i id="readBar"></i></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== ГЛАВНЫЙ ЭКРАН ===================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill">🎓 Индивидуальный проект  · 10 класс</span>
+          <h1>Анти<span class="grad-text">прокрастинатор</span></h1>
+          <p class="hero-tag">Маленькие шаги против больших «потом».</p>
+          <p class="lead">Откладывать дела — по-человечески. Этот сайт поможет понять, <b>почему</b> ты откладываешь, и подобрать маленький первый шаг, который реально сделать уже сегодня.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#test">📝 Пройти тест</a>
+            <a class="btn btn-ghost" href="#methods">🧰 К методам</a>
+          </div>
+          <ul class="hero-notes">
+            <li>⏱️ 7 вопросов — 2 минуты</li>
+            <li>🔒 данные остаются в твоём браузере</li>
+            <li>🤝 без диагнозов и оценок</li>
+          </ul>
+        </div>
+
+        <!-- Декоративная сценка из CSS-карточек вместо картинок -->
+        <div class="hero-scene" aria-hidden="true">
+          <div class="scene-blob"></div>
+          <div class="task-card">
+            <div class="task-head">
+              <span class="dot d-r"></span><span class="dot d-y"></span><span class="dot d-g"></span>
+              <span class="task-title">Мои задачи · сегодня</span>
+            </div>
+            <div class="task-line anim-check">
+              <span class="t-box"></span>
+              <span class="t-text">Начать проект — 5 минут</span>
+              <span class="t-chip ok">сделано</span>
+            </div>
+            <div class="task-line">
+              <span class="t-box"></span>
+              <span class="t-text">Параграф по истории</span>
+              <span class="t-chip warm">🍅 25 мин</span>
+            </div>
+            <div class="task-line">
+              <span class="t-box"></span>
+              <span class="t-text">Разобрать рюкзак</span>
+              <span class="t-chip">2 мин</span>
+            </div>
+          </div>
+          <div class="float-pill fp-1">🍅 фокус 25:00</div>
+          <div class="float-pill fp-2">🌱 шаг за шагом</div>
+          <div class="mini-progress">
+            <span>План на 7 дней</span>
+            <div class="mp-bar"><i></i></div>
+            <b>3/7</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ЧТО ЭТО ТАКОЕ ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-teal">Разбираемся</span>
+          <h2>Что это такое</h2>
+          <p class="sec-lead">Прокрастинация — это когда мы откладываем важные дела, хотя понимаем, что от этого станет только сложнее. Обычно дело не в лени и не в «слабой воле»: так мозг убегает от неприятных эмоций — страха, скуки, усталости или неопределённости.</p>
+        </header>
+
+        <!-- Сравнение: лень ≠ прокрастинация -->
+        <div class="compare stagger">
+          <article class="cmp-card reveal">
+            <h3>😴 Лень</h3>
+            <ul>
+              <li>«Не хочу — и не буду»</li>
+              <li>Дело не важно, и я спокоен</li>
+              <li>Отдых приносит удовольствие</li>
+              <li>Силы есть, желания нет</li>
+            </ul>
+          </article>
+          <div class="cmp-neq reveal" aria-hidden="true">≠</div>
+          <article class="cmp-card cmp-proc reveal">
+            <h3>⏳ Прокрастинация</h3>
+            <ul>
+              <li>«Хочу сделать — но потом»</li>
+              <li>Дело важно, и я переживаю</li>
+              <li>Откладывание приносит тревогу и вину</li>
+              <li>Часто мешает страх, усталость или хаос</li>
+            </ul>
+          </article>
+        </div>
+
+        <blockquote class="quote reveal">
+          «Мы откладываем не дела — мы откладываем чувства, которые с ними связаны.»
+          <cite>— по мотивам книги Тимоти Пичила</cite>
+        </blockquote>
+
+        <!-- Причины: клик ведёт к отфильтрованным методам -->
+        <div class="cause-block reveal">
+          <h3>Почему так бывает</h3>
+          <p class="hint">Нажми на свою причину — покажем подходящие методы 👇</p>
+          <div class="cause-grid stagger">
+            <button class="cause-card c-fear reveal" type="button" data-goto="fear">
+              <span class="cc-emoji" aria-hidden="true">😨</span><b>страшно начинать</b><small>«А вдруг не получится?»</small>
+            </button>
+            <button class="cause-card c-focus reveal" type="button" data-goto="focus">
+              <span class="cc-emoji" aria-hidden="true">🌀</span><b>не могу сосредоточиться</b><small>Телефон, шум, сто вкладок</small>
+            </button>
+            <button class="cause-card c-big reveal" type="button" data-goto="big">
+              <span class="cc-emoji" aria-hidden="true">🏔️</span><b>слишком большое дело</b><small>Непонятно, с чего начать</small>
+            </button>
+            <button class="cause-card c-energy reveal" type="button" data-goto="energy">
+              <span class="cc-emoji" aria-hidden="true">🔋</span><b>нет сил</b><small>Усталость и перегруз</small>
+            </button>
+            <button class="cause-card c-time reveal" type="button" data-goto="time">
+              <span class="cc-emoji" aria-hidden="true">⏰</span><b>нет времени</b><small>«Уже поздно начинать»</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПРОВЕРЬ СЕБЯ: 7 ВОПРОСОВ ===================== -->
+    <section class="section section-mint" id="test">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-violet">7 вопросов · да или нет</span>
+          <h2>Проверь себя</h2>
+          <p class="sec-lead">Семь вопросов о твоих привычках. Отвечай честно — «да» или «нет». После каждого ответа во всплывающем окне покажем приём, который подходит именно тебе. Вспоминай, как это обычно бывает у тебя в последние пару недель.</p>
+          <p class="prev-pill" id="prevPill" hidden></p>
+        </header>
+
+        <div class="disclaimer reveal">ℹ️ <b>Это не диагностика, а инструмент самонаблюдения.</b> Ответы — повод присмотреться к привычкам, а не ярлык.</div>
+
+        <div class="quiz-card reveal">
+          <!-- Экран вопросов -->
+          <div id="quizView">
+            <div class="quiz-top">
+              <span id="qCount">Вопрос 1 из 7</span>
+              <span class="quiz-keys">можно клавишами <kbd>1</kbd>–<kbd>2</kbd></span>
+            </div>
+            <div class="quiz-bar" role="progressbar" aria-label="Прогресс вопросов" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="qBarWrap"><i id="qBar"></i></div>
+            <div id="qBody">
+              <p class="q-text" id="qText" aria-live="polite"></p>
+              <div class="answers" id="qAnswers" role="group" aria-label="Ответ: да или нет"></div>
+            </div>
+            <div class="quiz-nav">
+              <button class="btn btn-ghost btn-s" id="qBack" type="button">← Назад</button>
+              <span class="quiz-hint">Здесь никто не оценивает — отвечай для себя</span>
+            </div>
+          </div>
+
+          <!-- Экран завершения -->
+          <div id="doneView" hidden>
+            <div class="done-emoji" aria-hidden="true">✨</div>
+            <h3 class="done-title">Готово!</h3>
+            <p class="done-stats" id="doneStats"></p>
+            <div class="done-actions">
+              <button class="btn btn-primary" id="showSummary" type="button">✨ Показать итог</button>
+              <button class="btn btn-ghost" id="retryBtn" type="button">↺ Пройти заново</button>
+            </div>
+            <p class="res-note">ℹ️ Это не диагностика, а инструмент самонаблюдения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПРИЗНАКИ ===================== -->
+    <section class="section" id="signs">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-coral">Узнаёшь себя?</span>
+          <h2>Признаки</h2>
+          <p class="sec-lead">Так прокрастинация выглядит в обычной жизни. Это не список «поломок» — просто привычные ловушки внимания.</p>
+        </header>
+        <div class="signs-grid stagger">
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">🐌</span><h3>«Сейчас ещё рано»</h3><p>Начало постоянно переносится: после чая, после серии, с понедельника.</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">🧹</span><h3>Продуктивная прокрастинация</h3><p>Делаешь много полезного, но не то, что действительно важно именно сейчас.</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">📱</span><h3>«Только на минутку»</h3><p>Телефон и лента затягивают гораздо сильнее, чем планировалось.</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">🔥</span><h3>Работа на адреналине</h3><p>Всё делается в ночь перед сдачей — на стрессе и последних силах.</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">🌫️</span><h3>Туман вместо плана</h3><p>Задача кажется огромной и непонятной, поэтому к ней не подступиться.</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">😔</span><h3>Вина вместо отдыха</h3><p>Свободное время не радует: в голове крутится «надо бы сделать».</p></article>
+          <article class="sign-card reveal"><span class="s-emoji" aria-hidden="true">🎭</span><h3>Страх оценки</h3><p>Легче не начинать, чем рискнуть и сделать несовершенно.</p></article>
+        </div>
+        <p class="soft-note reveal">Узнаёшь себя в двух-трёх пунктах? Это не поломка характера — так мозг защищается от неприятных эмоций. С этим можно работать 💚</p>
+      </div>
+    </section>
+
+    <!-- ===================== МЕТОДЫ ===================== -->
+    <section class="section section-violet" id="methods">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-blue">Инструменты</span>
+          <h2>Методы</h2>
+          <p class="sec-lead">Не нужно применять всё сразу. Выбери свою причину — и начни с <b>одного маленького шага</b>.</p>
+        </header>
+
+        <!-- Рабочий таймер первого шага: можно попробовать метод прямо на сайте -->
+        <div class="timer-panel reveal" id="timerPanel">
+          <div class="timer-info">
+            <span class="eyebrow e-teal">Попробуй прямо сейчас</span>
+            <h3>⏱️ Таймер первого шага</h3>
+            <p>Выбери дело, поставь таймер и работай всего несколько минут. Начать — самое трудное; дальше обычно легче.</p>
+            <div class="presets" role="group" aria-label="Длительность таймера">
+              <button class="preset" type="button" data-min="5">5 мин</button>
+              <button class="preset" type="button" data-min="10">10 мин</button>
+              <button class="preset" type="button" data-min="25">25 мин 🍅</button>
+            </div>
+            <div class="timer-btns">
+              <button class="btn btn-primary" id="timerToggle" type="button">▶ Старт</button>
+              <button class="btn btn-ghost" id="timerReset" type="button">Сброс</button>
+            </div>
+            <p class="timer-status" id="timerStatus" aria-live="polite">Выбери время и нажми «Старт».</p>
+          </div>
+          <div class="timer-dial" id="timerDial">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0c7a6b"/>
+                  <stop offset="1" stop-color="#6b4fc6"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="326.73" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-time" id="timerTime">05:00</div>
+          </div>
+        </div>
+
+        <!-- Фильтры по причинам (собираются в JS, там же счётчики) -->
+        <div class="filters reveal">
+          <div class="chips" id="causeChips" role="group" aria-label="Фильтр методов по причинам"></div>
+          <span class="filter-count" id="filterCount"></span>
+        </div>
+
+        <div class="methods-grid" id="methodsGrid"><!-- карточки методов рендерит script.js --></div>
+      </div>
+    </section>
+
+    <!-- ===================== ПЛАН НА 7 ДНЕЙ ===================== -->
+    <section class="section section-mint" id="plan">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-violet">Неделя маленьких шагов</span>
+          <h2>План на 7 дней</h2>
+          <p class="sec-lead">По одному небольшому заданию в день. Отмечай галочки — прогресс сохранится в этом браузере, можно возвращаться к плану.</p>
+        </header>
+
+        <div class="plan-card reveal">
+          <div class="plan-progress">
+            <div class="pp-top"><b id="planCount">0 / 7</b><span id="planMsg"></span></div>
+            <div class="pp-bar" role="progressbar" aria-label="Прогресс плана" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="planBarWrap"><i id="planBar"></i></div>
+          </div>
+
+          <div class="plan-done" id="planDone" hidden>🎉 <b>Неделя закрыта!</b> Семь маленьких шагов — это уже система. Загляни в методы и собери свою.</div>
+
+          <ul class="plan-list" id="planList"><!-- пункты плана рендерит script.js --></ul>
+
+          <div class="plan-actions">
+            <button class="btn btn-ghost btn-danger" id="planReset" type="button">🗑️ Сбросить прогресс</button>
+            <span class="reset-confirm" id="resetConfirm" hidden>
+              Точно сбросить?
+              <button class="btn btn-s btn-danger-solid" id="resetYes" type="button">Да, сбросить</button>
+              <button class="btn btn-s btn-ghost" id="resetNo" type="button">Отмена</button>
+            </span>
+            <span class="plan-save-note">💾 сохраняется автоматически</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ИСТОЧНИКИ И ВАЖНОЕ ===================== -->
+    <section class="section" id="sources">
+      <div class="container">
+        <header class="sec-head reveal">
+          <span class="eyebrow e-teal">Для защиты проекта</span>
+          <h2>Источники и важное</h2>
+          <p class="sec-lead">Общеизвестные книги и статьи по теме. Точные ссылки намеренно не указаны — см. пометку ниже.</p>
+        </header>
+
+        <div class="src-grid">
+          <div class="src-list stagger">
+            <article class="src-item reveal">
+              <span class="src-emoji" aria-hidden="true">📘</span>
+              <div><h3>Пирс Стил — «Уравнение прокрастинации»</h3>
+              <p class="src-meta">книга · The Procrastination Equation</p>
+              <p>Из чего складывается откладывание: мотивация, ожидания, ценность дела и сроки.</p></div>
+            </article>
+            <article class="src-item reveal">
+              <span class="src-emoji" aria-hidden="true">📗</span>
+              <div><h3>Тимоти Пичил — «Не откладывай на завтра»</h3>
+              <p class="src-meta">книга · Solving the Procrastination Puzzle</p>
+              <p>Короткий научный гид: прокрастинация — про эмоции, а не про тайм-менеджмент.</p></div>
+            </article>
+            <article class="src-item reveal">
+              <span class="src-emoji" aria-hidden="true">📙</span>
+              <div><h3>Джон Перри — «Искусство прокрастинации»</h3>
+              <p class="src-meta">книга · The Art of Procrastination</p>
+              <p>Ироничный взгляд на то, как откладывание может работать на тебя.</p></div>
+            </article>
+            <article class="src-item reveal">
+              <span class="src-emoji" aria-hidden="true">🍅</span>
+              <div><h3>Франческо Чирилло — «Метод Помодоро»</h3>
+              <p class="src-meta">книга · The Pomodoro Technique</p>
+              <p>Описание техники коротких рабочих отрезков с перерывами.</p></div>
+            </article>
+            <article class="src-item reveal">
+              <span class="src-emoji" aria-hidden="true">📄</span>
+              <div><h3>Peter Gollwitzer — «Implementation Intentions: Strong Effects of Simple Plans»</h3>
+              <p class="src-meta">статья · журнал American Psychologist, 1999</p>
+              <p>Исследование планов «если — то»: почему заранее принятые решения работают.</p></div>
+            </article>
+          </div>
+
+          <aside class="important-card reveal">
+            <h3>🤝 Важно помнить</h3>
+            <ul>
+              <li><span aria-hidden="true">🌿</span>Откладывание время от времени — нормальная часть жизни, а не диагноз и не «слабая воля».</li>
+              <li><span aria-hidden="true">🧭</span>Этот сайт — памятка и инструмент самонаблюдения, а не медицинский инструмент.</li>
+              <li><span aria-hidden="true">💬</span>Если откладывание давно мешает учёбе, сну и настроению — поговори со взрослым, которому доверяешь, или со школьным психологом. Просить помощи — сильный шаг.</li>
+            </ul>
+          </aside>
+        </div>
+
+       
+    </section>
+  </main>
+
+  <!-- ===================== ПОДВАЛ ===================== -->
+  <footer class="site-footer">
+    <div class="container foot-grid">
+      <div>
+        <a class="logo logo-foot" href="#top"><span class="logo-mark" aria-hidden="true">⏳</span><span class="logo-word"><b>Анти</b>прокрастинатор</span></a>
+        <p class="foot-desc">Интерактивная памятка-помощник. Индивидуальный проект по информатике · автор: Анастасия Федоренко, 10 "А" класс · <span id="year">2026</span></p>
+      </div>
+      <div class="foot-actions">
+        <button class="btn btn-s btn-dark" id="printBtn" type="button">🖨️ Распечатать памятку</button>
+        <a class="btn btn-s btn-dark" href="#top">↑ Наверх</a>
+      </div>
+    </div>
+    <p class="foot-line">Сделано с заботой о тех, кто начинает «с понедельника» 💚</p>
+  </footer>
+
+  <!-- ===================== ВСПЛЫВАЮЩЕЕ ОКНО С ОТВЕТАМИ ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-action="close"></div>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <!-- содержимое окна рендерит script.js -->
+    </div>
+  </div>
+
+  <!-- Всплывающие уведомления -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+</body>
+</html>
